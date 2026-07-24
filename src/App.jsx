@@ -84,6 +84,7 @@ function App() {
             element={
               <ProtectedPage>
                 <Notifications />
+                
               </ProtectedPage>
             }
           />
