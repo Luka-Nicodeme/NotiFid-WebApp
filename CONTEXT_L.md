@@ -98,3 +98,160 @@
   3. `Dashboard Global`
   4. `Envoyer une Notification`
   5. `Déconnexion`
+
+---
+
+## 4. ETAT ACTUEL DU PROTOTYPE DEJA IMPLEMENTE
+
+### A. Stack et structure en place
+- Projet initialisé avec **React + Vite + Tailwind CSS**.
+- Routage principal en place via **React Router v6**.
+- Entrées de build/config déjà créées :
+  - `package.json`
+  - `index.html`
+  - `vite.config.js`
+  - `tailwind.config.js`
+  - `postcss.config.js`
+  - `src/main.jsx`
+  - `src/index.css`
+
+### B. Authentification / session (état actuel)
+- **Supabase Auth n'est pas encore branché**.
+- Une **session mockée** est utilisée pour le prototype.
+- Déconnexion automatique simulée après **12 heures d'inactivité**.
+- Les routes protégées redirigent vers `/` si la session est absente/expirée.
+- Deux comptes de démonstration existent actuellement :
+  - `demo@notifid.fr` / `Notifid123!`
+  - `points@notifid.fr` / `NotifidPoints123!`
+
+### C. Routes déjà réalisées
+
+#### 1. `/`
+- Page d'accueil fonctionnelle.
+- Si une session est déjà active, redirection automatique vers la page **Scan** du commerçant.
+- Propose :
+  - `Se connecter`
+  - `Retour au site vitrine`
+
+#### 2. `/login`
+- Formulaire de connexion fonctionnel.
+- Validation via identifiants fictifs.
+- Redirection post-login vers `/client/:merchant_id`.
+
+#### 3. `/reset`
+- Ecran de réinitialisation présent côté UI.
+- Pas encore relié à Supabase.
+
+#### 4. `/client/:merchant_id`
+- Ecran principal **Scan** implémenté.
+- Gros bouton `SCAN`.
+- Simulation d'ouverture caméra / détection QR.
+- Possibilité de simuler un `card_id`.
+- Redirection vers `/client/:merchant_id/:card_id`.
+
+#### 5. `/client/:merchant_id/:card_id`
+- Fiche client fonctionnelle.
+- Gestion dynamique des deux modes :
+  - `tampons`
+  - `points`
+- Actions disponibles :
+  - ajout/retrait de tampons
+  - validation d'une dépense en mode points
+  - consommation directe d'une récompense si seuil atteint
+- Section récompenses implémentée :
+  - affichage des récompenses valides
+  - dates d'obtention et d'expiration
+  - modal de consommation
+  - ajout manuel d'une récompense via saisie d'un libellé personnalisé
+- Section statistiques implémentée :
+  - graphique passages hebdomadaires
+  - graphique récompenses/points mensuels
+  - bascule entre les deux vues
+  - total passages / total récompenses ou points
+  - e-mail client + bouton `Renvoyer la carte`
+
+#### 6. `/clients`
+- **Encore en stub** actuellement.
+- La vraie liste filtrable des clients n'est pas encore développée.
+
+#### 7. `/dashboard`
+- Dashboard global implémenté.
+- Deux graphiques présents :
+  - passages de cartes
+  - récompenses distribuées
+- Filtres `Jour / Mois / Année` disponibles.
+
+#### 8. `/notifications`
+- Centre de notifications implémenté.
+- Compteur mensuel mocké.
+- Champ texte limité à `120 caractères`.
+- Modale de confirmation avant envoi.
+
+#### 9. `/new_card/:merchant_id`
+- Page publique de saisie d'e-mail implémentée.
+- Formulaire fonctionnel côté prototype.
+- Retour `succès / échec` simulé.
+- **Note importante :** dans l'état actuel, cette page a été harmonisée avec la signature visuelle sombre globale à la demande UX récente, même si le cahier initial demandait un thème clair obligatoire.
+
+### D. Navigation commerçant déjà réalisée
+- Navbar fixe en haut.
+- Logo `NotiFid` en haut à gauche.
+- Menu hamburger / drawer en haut à droite.
+- Liens présents :
+  - `Scanner un QR Code`
+  - `Liste des Clients`
+  - `Dashboard Global`
+  - `Envoyer une Notification`
+  - `Déconnexion`
+
+---
+
+## 5. DESIGN SYSTEM ET CHOIX UI ACTUELS
+
+### A. Direction visuelle actuelle
+- La webapp a été orientée vers une esthétique **sombre moderne type Vercel / Linear**.
+- Signature visuelle unifiée sur l'ensemble des écrans :
+  - fond sombre légèrement dégradé
+  - cartes glassmorphism légères
+  - bordures fines `border-white/10`
+  - halos cyan / violet subtils
+  - navbar avec `backdrop-blur`
+
+### B. Composants UI mutualisés
+- `SegmentedControl` pour les filtres `Jour / Mois / Année`
+- `PageTransition` pour adoucir les changements de routes
+- classes utilitaires partagées dans `src/index.css` :
+  - surfaces
+  - boutons
+  - inputs
+  - modales
+
+### C. Graphiques
+- Les graphiques SVG initiaux ont été remplacés par **Recharts**.
+- Les graphes actuels utilisent :
+  - axes visibles
+  - grille horizontale
+  - tooltip Recharts
+  - `ResponsiveContainer`
+- Les animations lourdes sur les courbes sont désactivées pour améliorer la fluidité.
+
+### D. Performance / optimisations déjà faites
+- Lazy loading des pages principales via `React.lazy`.
+- Memoization sur plusieurs composants visuels et graphiques :
+  - `MetricLineChart`
+  - `SegmentedControl`
+  - sections découplées dans la fiche client
+- Réduction des effets visuels trop coûteux.
+- Correction de plusieurs rerenders inutiles sur les graphiques.
+
+---
+
+## 6. POINTS RESTANTS / ECARTS ENTRE CAHIER ET PROTOTYPE
+
+- **Supabase** n'est pas encore connecté (Auth, DB, Realtime, envoi réel).
+- `/clients` reste à développer complètement.
+- Les données actuelles sont **mockées**.
+- Le mode `temps réel` annoncé pour les tampons n'est pas encore branché.
+- L'envoi réel de notifications push n'est pas connecté.
+- L'envoi réel de la carte Wallet par mail n'est pas connecté.
+- Le thème clair initialement prévu pour `/new_card/:merchant_id` a été temporairement abandonné au profit d'une cohérence visuelle sombre globale.
